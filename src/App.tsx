@@ -29,9 +29,9 @@ export default function App() {
     (async () => {
       const { data } = await supabase.from('profiles').select('*').eq('user_id', session.user.id).maybeSingle();
       if (data) {
-        setProfile(data as Profile);
         const { count } = await supabase.from('lists').select('id', { count: 'exact', head: true }).eq('owner_id', data.id);
         if (count === 0) await supabase.rpc('bootstrap_starter_lists');
+        setProfile(data as Profile);
       }
     })();
   }, [session?.user?.id]);

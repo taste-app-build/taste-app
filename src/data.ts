@@ -1,7 +1,7 @@
 import { supabase } from './supabase';
 
 export const LIST_SELECT =
-  'id,title,category,cover,note,created_at,owner:profiles!lists_owner_id_fkey(*),items:list_items(*)';
+  'id,owner_id,title,category,cover,note,created_at,owner:profiles!lists_owner_id_fkey(*),items:list_items(*)';
 
 export async function loadLists() {
   const { data, error } = await supabase
