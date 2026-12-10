@@ -5,15 +5,16 @@ import type { ListRow } from '../types';
 import { CATEGORY_LABELS } from '../types';
 import { loadLists } from '../data';
 import Avatar from '../Avatar';
+import { asset } from '../asset';
 
 const COVERS: Record<string, string> = {
-  matcha: '/covers/cat-matcha.jpg',
-  mexican: '/covers/cat-tacos.jpg',
-  coffee: '/covers/cat-coffee.jpg',
-  cocktails: '/covers/cat-drinks.jpg',
-  datenight: '/covers/cat-dinner.jpg',
-  food: '/covers/cat-ramen.jpg',
-  other: '/covers/cat-wine.jpg',
+  matcha: 'covers/cat-matcha.jpg',
+  mexican: 'covers/cat-tacos.jpg',
+  coffee: 'covers/cat-coffee.jpg',
+  cocktails: 'covers/cat-drinks.jpg',
+  datenight: 'covers/cat-dinner.jpg',
+  food: 'covers/cat-ramen.jpg',
+  other: 'covers/cat-wine.jpg',
 };
 
 export default function You({ onProfile }: { onProfile: (p: any) => void }) {
@@ -110,7 +111,7 @@ export default function You({ onProfile }: { onProfile: (p: any) => void }) {
         {lists.map((l) => (
           <div key={l.id}>
             <div className="listrow">
-              {l.cover && <img src={l.cover} alt="" />}
+              {l.cover && <img src={asset(l.cover)} alt="" />}
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 700 }}>{l.title}</div>
                 <div className="sub" style={{ margin: 0 }}>{l.items?.length || 0} spots · {CATEGORY_LABELS[l.category] || l.category}</div>

@@ -3,6 +3,7 @@ import type { Item, ListRow, Profile } from './types';
 import Avatar from './Avatar';
 import { categoryIcon, CheckIcon } from './icons';
 import { triedPct } from './data';
+import { asset } from './asset';
 
 type Props = {
   list: ListRow;
@@ -35,7 +36,7 @@ export default function ListCard({ list, me, checkins, onToggleCheckin, headActi
       )}
       {list.cover && (
         <div className="cover">
-          <img src={list.cover} alt="" loading="lazy" />
+          <img src={asset(list.cover)} alt="" loading="lazy" />
           <span className="badge">{pct}% tried</span>
           <div className="overlay">
             <h3>{list.title}</h3>

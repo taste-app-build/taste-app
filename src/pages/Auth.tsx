@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { supabase } from '../supabase';
+import { appUrl } from '../asset';
 
 export default function Auth() {
   const [email, setEmail] = useState('');
@@ -13,7 +14,7 @@ export default function Auth() {
     setError('');
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: window.location.origin },
+      options: { emailRedirectTo: appUrl() },
     });
     setBusy(false);
     if (error) setError(error.message);

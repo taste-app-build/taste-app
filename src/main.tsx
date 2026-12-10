@@ -6,7 +6,7 @@ import './theme.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/taste-app">
       <App />
     </BrowserRouter>
   </React.StrictMode>
