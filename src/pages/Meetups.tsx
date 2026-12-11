@@ -3,6 +3,7 @@ import { ProfileCtx } from '../App';
 import { supabase } from '../supabase';
 import type { Meetup } from '../types';
 import Avatar from '../Avatar';
+import { pushSupported, pushEnabled, subscribeToPush } from '../push';
 
 export default function Meetups() {
   const me = useContext(ProfileCtx);
@@ -13,6 +14,17 @@ export default function Meetups() {
   const [date, setDate] = useState('');
   const [note, setNote] = useState('');
   const [loading, setLoading] = useState(true);
+  const [notifying, setNotifying] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    if (pushSupported()) pushEnabled().then(setNotifying);
+  }, []);
+
+  async function enableNotifications() {
+    if (!me) return;
+    const res = await subscribeToPush(me.id);
+    setNotifying(res === 'ok');
+  }
 
   async function refresh() {
     const { data } = await supabase
@@ -28,13 +40,16 @@ export default function Meetups() {
   async function create(e: React.FormEvent) {
     e.preventDefault();
     if (!me || !title.trim()) return;
-    await supabase.from('meetups').insert({
+    const { data } = await supabase.from('meetups').insert({
       creator_id: me.id,
       title: title.trim(),
       spot_name: spot.trim() || null,
       planned_on: date || null,
       note: note.trim() || null,
-    });
+    }).select('id').single();
+    if (data?.id) {
+      supabase.functions.invoke('send-push', { body: { meetup_id: data.id } }).then(() => {}).catch(() => {});
+    }
     setTitle(''); setSpot(''); setDate(''); setNote('');
     setShowForm(false);
     refresh();
@@ -59,6 +74,11 @@ export default function Meetups() {
       <button className="btn block" onClick={() => setShowForm((s) => !s)}>
         {showForm ? 'Cancel' : 'Plan a meetup'}
       </button>
+      {notifying === false && (
+        <button className="btn soft block" style={{ marginTop: 8 }} onClick={enableNotifications}>
+          Notify me when someone plans a meetup
+        </button>
+      )}
       {showForm && (
         <form className="card" style={{ padding: 16 }} onSubmit={create}>
           <div className="field"><label>What are we calling it</label>
